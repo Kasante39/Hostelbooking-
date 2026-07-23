@@ -348,7 +348,15 @@ document.addEventListener('DOMContentLoaded', () => {
     function setupAdminListeners() {
         $('admin-status-filter').addEventListener('change', loadAdminDashboard);
         $('admin-hostel-filter').addEventListener('change', loadAdminDashboard);
-        $('btn-refresh-admin').addEventListener('click', loadAdminDashboard);
+        $('btn-refresh-admin').addEventListener('click', async (e) => {
+            const btn = e.target;
+            btn.disabled = true;
+            btn.innerHTML = 'Refreshing...';
+            await loadAdminDashboard();
+            btn.innerHTML = 'Refresh';
+            btn.disabled = false;
+            toast('Dashboard refreshed!', 'success');
+        });
     }
 
     async function loadAdminDashboard() {
