@@ -18,10 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── DOM refs ─────────────────────────────────────────────────────────────
     const $ = id => document.getElementById(id);
-    const views   = document.querySelectorAll('.view');
+    const views = document.querySelectorAll('.view');
     const navBtns = document.querySelectorAll('.nav-pill');
-    const steps   = document.querySelectorAll('.step');
-    const panels  = document.querySelectorAll('.step-panel');
+    const steps = document.querySelectorAll('.step');
+    const panels = document.querySelectorAll('.step-panel');
 
     // ── Bootstrap ─────────────────────────────────────────────────────────────
     (async () => {
@@ -52,8 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
         S.step = n;
         steps.forEach((s, i) => {
             s.classList.remove('active', 'done');
-            if (i + 1 === n)  s.classList.add('active');
-            if (i + 1 < n)    s.classList.add('done');
+            if (i + 1 === n) s.classList.add('active');
+            if (i + 1 < n) s.classList.add('done');
         });
         panels.forEach((p, i) => {
             p.style.display = (i + 1 === n) ? 'block' : 'none';
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ── STEP 1: Render Hostels ────────────────────────────────────────────────
-    const hostelIcons = ['🏛️', '🏢', '🏨', '🏠', '🏗️'];
+    const hostelIcons = ['𝕊𝕋', '𝕍𝕋', '𝔽ℝ', '𝕃𝕀', '𝔽𝕃𝕋'];
     function renderHostels() {
         const grid = $('hostels-grid');
         grid.innerHTML = '';
@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="hostel-badge">✓</div>
                 <div class="hostel-icon">${hostelIcons[idx % hostelIcons.length]}</div>
                 <div class="hostel-name">${esc(h.name)}</div>
-                <div class="hostel-location">📍 ${esc(h.location)}</div>
+                <div class="hostel-location"> ${esc(h.location)}</div>
                 <div class="hostel-desc">${esc(h.description)}</div>
                 <div class="hostel-amenities">
                     ${tags.map(t => `<span class="amenity-tag">${esc(t)}</span>`).join('')}
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.querySelectorAll('.hostel-card').forEach(c => c.classList.remove('selected'));
                 card.classList.add('selected');
                 // Pre-fetch availability silently
-                try { S.availability = await API.getAvailability(h.id); } catch (_) {}
+                try { S.availability = await API.getAvailability(h.id); } catch (_) { }
             });
             grid.appendChild(card);
         });
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
             S.availability.forEach(rt => {
                 const card = el('div', 'room-card' + (!rt.available ? ' unavailable' : '') + (S.selectedRoomType?.id === rt.id ? ' selected' : ''));
                 const slotsClass = rt.available_slots > 10 ? 'room-slots' : rt.available_slots > 0 ? 'room-slots low' : 'room-slots none';
-                const slotsText  = rt.available_slots > 0
+                const slotsText = rt.available_slots > 0
                     ? `${rt.available_slots} slot${rt.available_slots > 1 ? 's' : ''} available`
                     : 'No slots available';
 
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="room-occupancy">${rt.occupancy}</div>
                     <div class="room-label">${esc(rt.label)}</div>
                     <div class="room-desc">${esc(rt.description)}</div>
-                    <div class="room-price">GH₵${Number(rt.price_per_month).toLocaleString()}<small>/month</small></div>
+                    <div class="room-price">GH₵${Number(rt.price_per_month).toLocaleString()}<small>/year</small></div>
                     <div class="${slotsClass}">${slotsText}</div>
                 `;
 
@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── STEP 3: Booking Summary + Form ───────────────────────────────────────
     function renderSummary() {
-        const h  = S.selectedHostel;
+        const h = S.selectedHostel;
         const rt = S.selectedRoomType;
         if (!h || !rt) return;
         $('summary-content').innerHTML = `
@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <strong>${rt.occupancy} ${rt.occupancy === 1 ? 'person' : 'persons'}</strong>
             </div>
             <div class="summary-row total">
-                <span>Price (per month)</span>
+                <span>Price (per year)</span>
                 <strong>GH₵${Number(rt.price_per_month).toLocaleString()}</strong>
             </div>
         `;
@@ -186,12 +186,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── STEP 3: Form Submission ───────────────────────────────────────────────
     async function submitBooking() {
-        const name   = $('f-name').value.trim();
-        const email  = $('f-email').value.trim();
-        const phone  = $('f-phone').value.trim();
+        const name = $('f-name').value.trim();
+        const email = $('f-email').value.trim();
+        const phone = $('f-phone').value.trim();
         const matric = $('f-matric').value.trim();
-        const date   = $('f-date').value.trim();
-        const notes  = $('f-notes').value.trim();
+        const date = $('f-date').value.trim();
+        const notes = $('f-notes').value.trim();
 
         if (!name || !email || !phone || !matric || !date) {
             return toast('Please fill in all required fields.', 'error');
@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             const booking = await API.createBooking({
-                hostel_id:    S.selectedHostel.id,
+                hostel_id: S.selectedHostel.id,
                 room_type_id: S.selectedRoomType.id,
                 student_name: name,
                 student_email: email,
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
         S.confirmedBooking = null;
         $('btn-next-1').disabled = true;
         $('btn-next-2').disabled = true;
-        ['f-name','f-email','f-phone','f-matric','f-notes'].forEach(id => { $(id).value = ''; });
+        ['f-name', 'f-email', 'f-phone', 'f-matric', 'f-notes'].forEach(id => { $(id).value = ''; });
         $('f-date').value = '';
         renderHostels();
         renderStep(1);
@@ -240,7 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderReceipt(b) {
         $('receipt-wrap').innerHTML = `
             <div class="receipt">
-                <span class="receipt-emoji">🎉</span>
+                <span class="receipt-emoji"></span>
                 <div class="receipt-title">Booking Confirmed!</div>
                 <div class="receipt-subtitle">Your hostel room has been reserved. Save your reference code below.</div>
                 <div class="ref-code">${esc(b.reference_code)}</div>
@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="receipt-field"><span>Hostel</span><strong>${esc(b.hostel_name)}</strong></div>
                     <div class="receipt-field"><span>Room Type</span><strong>${esc(b.room_label)}</strong></div>
                     <div class="receipt-field"><span>Move-in Date</span><strong>${esc(b.move_in_date)}</strong></div>
-                    <div class="receipt-field"><span>Monthly Price</span><strong>GH₵${Number(b.price_per_month).toLocaleString()}</strong></div>
+                    <div class="receipt-field"><span>Annual Price</span><strong>GH₵${Number(b.price_per_month).toLocaleString()}</strong></div>
                     <div class="receipt-field"><span>Status</span><strong><span class="badge badge-confirmed">✓ Confirmed</span></strong></div>
                     <div class="receipt-field"><span>Booked On</span><strong>${esc(b.created_at)}</strong></div>
                 </div>
@@ -283,7 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 const bookings = await API.lookupByRef(ref);
                 renderHistoryCards(bookings);
-            } catch(e) { renderLookupError(e.message); }
+            } catch (e) { renderLookupError(e.message); }
         });
 
         $('btn-lookup-email').addEventListener('click', async () => {
@@ -292,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 const bookings = await API.lookupByEmail(email);
                 renderHistoryCards(bookings);
-            } catch(e) { renderLookupError(e.message); }
+            } catch (e) { renderLookupError(e.message); }
         });
     }
 
@@ -319,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="history-item"><span>Hostel</span><strong>${esc(b.hostel_name)}</strong></div>
                         <div class="history-item"><span>Room Type</span><strong>${esc(b.room_label)}</strong></div>
                         <div class="history-item"><span>Move-in Date</span><strong>${esc(b.move_in_date)}</strong></div>
-                        <div class="history-item"><span>Monthly Price</span><strong>GH₵${Number(b.price_per_month).toLocaleString()}</strong></div>
+                        <div class="history-item"><span>Annual Price</span><strong>GH₵${Number(b.price_per_month).toLocaleString()}</strong></div>
                         <div class="history-item"><span>Student Name</span><strong>${esc(b.student_name)}</strong></div>
                         <div class="history-item"><span>Matric No.</span><strong>${esc(b.matric_number)}</strong></div>
                     </div>
@@ -332,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }).join('');
     }
 
-    window.cancelBooking = async function(id) {
+    window.cancelBooking = async function (id) {
         if (!confirm('Are you sure you want to cancel this booking?')) return;
         try {
             await API.updateStatus(id, 'cancelled');
@@ -341,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const activeTab = document.querySelector('.lookup-tab.active');
             if (activeTab?.dataset.mode === 'ref') $('btn-lookup-ref').click();
             else $('btn-lookup-email').click();
-        } catch(e) { toast(e.message, 'error'); }
+        } catch (e) { toast(e.message, 'error'); }
     };
 
     // ── ADMIN DASHBOARD ──────────────────────────────────────────────────────
@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function loadAdminDashboard() {
-        const status   = $('admin-status-filter').value;
+        const status = $('admin-status-filter').value;
         const hostelId = $('admin-hostel-filter').value;
         try {
             const [stats, bookings, roomTypes, hostels] = await Promise.all([
@@ -373,7 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
             renderMetrics(stats);
             renderAdminTable(bookings);
             renderPriceManagement(roomTypes);
-        } catch(e) { toast(e.message, 'error'); }
+        } catch (e) { toast(e.message, 'error'); }
     }
 
     function renderPriceManagement(roomTypes) {
@@ -397,12 +397,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         placeholder="Enter new price">
                     <button class="btn btn-sm btn-amber" onclick="savePrice(${rt.id})">Save</button>
                 </div>
-                <div class="price-save-note">Current: GH&#8373;${Number(rt.price_per_month).toLocaleString()} / month</div>
+                <div class="price-save-note">Current: GH&#8373;${Number(rt.price_per_month).toLocaleString()} / year</div>
             </div>
         `).join('');
     }
 
-    window.savePrice = async function(id) {
+    window.savePrice = async function (id) {
         const input = $(`price-input-${id}`);
         const newPrice = parseFloat(input.value);
         if (isNaN(newPrice) || newPrice < 0) {
@@ -410,29 +410,25 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         try {
             const updated = await API.updateRoomTypePrice(id, newPrice);
-            toast(`Price updated: GH\u20B5${Number(updated.price_per_month).toLocaleString()}/mo`, 'success');
+            toast(`Price updated: GH\u20B5${Number(updated.price_per_month).toLocaleString()}/yr`, 'success');
             // Refresh S.roomTypes so wizard also sees new price
             S.availability = [];
             loadAdminDashboard();
-        } catch(e) { toast(e.message, 'error'); }
+        } catch (e) { toast(e.message, 'error'); }
     };
 
     function renderMetrics(s) {
         $('admin-metrics').innerHTML = `
             <div class="metric">
-                <div class="metric-ico">📋</div>
                 <div><div class="metric-val">${s.total_bookings}</div><div class="metric-key">Total Bookings</div></div>
             </div>
             <div class="metric">
-                <div class="metric-ico" style="color:var(--green);background:var(--green-bg);">✅</div>
                 <div><div class="metric-val">${s.confirmed}</div><div class="metric-key">Confirmed</div></div>
             </div>
             <div class="metric">
-                <div class="metric-ico" style="color:var(--red);background:var(--red-bg);">🚫</div>
                 <div><div class="metric-val">${s.cancelled}</div><div class="metric-key">Cancelled</div></div>
             </div>
             <div class="metric">
-                <div class="metric-ico" style="color:var(--gold);background:var(--gold-glow);">💰</div>
                 <div><div class="metric-val">GH₵${Number(s.total_revenue).toLocaleString()}</div><div class="metric-key">Total Revenue</div></div>
             </div>
         `;
@@ -469,12 +465,12 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
     }
 
-    window.adminUpdate = async function(id, status) {
+    window.adminUpdate = async function (id, status) {
         try {
             await API.updateStatus(id, status);
             toast(`Booking updated to "${status}".`, 'success');
             loadAdminDashboard();
-        } catch(e) { toast(e.message, 'error'); }
+        } catch (e) { toast(e.message, 'error'); }
     };
 
     // ── Helpers ───────────────────────────────────────────────────────────────
@@ -487,7 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function esc(str) {
         if (str == null) return '';
         return String(str).replace(/[&<>"']/g, m =>
-            ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m])
+            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m])
         );
     }
 
